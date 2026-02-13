@@ -1,0 +1,419 @@
+/* ═══════════════════════════════════════════
+   CUSTOMER MANAGEMENT — Premium Table UI
+   Matches the clean, professional design
+   ═══════════════════════════════════════════ */
+
+.cm-page {
+    animation: fadeIn 0.3s ease;
+}
+
+/* ─── Page Header ─── */
+.cm-page-header {
+    margin-bottom: 28px;
+}
+
+.cm-page-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 4px 0;
+}
+
+.cm-page-subtitle {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* ─── Card Container ─── */
+.cm-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: 28px;
+    backdrop-filter: blur(12px);
+}
+
+/* ─── Card Header ─── */
+.cm-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.cm-card-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.cm-btn-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-family: var(--font-family);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    box-shadow: 0 2px 10px rgba(16, 185, 129, 0.3);
+}
+
+.cm-btn-add:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
+}
+
+/* ─── Toolbar ─── */
+.cm-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.cm-search-box {
+    position: relative;
+    width: 260px;
+}
+
+.cm-search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+.cm-search-box input {
+    width: 100%;
+    padding: 9px 14px 9px 38px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--bg-input);
+    color: var(--text-primary);
+    font-size: 0.83rem;
+    font-family: var(--font-family);
+    outline: none;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.cm-search-box input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+.cm-toolbar-actions {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.cm-toolbar-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    font-weight: 500;
+    font-family: var(--font-family);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.cm-toolbar-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: rgba(99, 102, 241, 0.05);
+}
+
+/* ─── Table ─── */
+.cm-table-wrapper {
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+}
+
+.cm-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.cm-table thead {
+    border-bottom: 2px solid var(--border);
+}
+
+.cm-table th {
+    padding: 12px 16px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text-muted);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.cm-table td {
+    padding: 16px;
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.06);
+    vertical-align: middle;
+}
+
+.cm-table tbody tr {
+    transition: background var(--transition-fast);
+}
+
+.cm-table tbody tr:hover {
+    background: rgba(99, 102, 241, 0.03);
+}
+
+.cm-table tbody tr.cm-row-selected {
+    background: rgba(99, 102, 241, 0.06);
+}
+
+.cm-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.cm-th-check,
+.cm-td-check {
+    width: 44px;
+    padding-left: 8px !important;
+    padding-right: 0 !important;
+}
+
+/* Checkbox */
+.cm-checkbox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0;
+    transition: color var(--transition-fast);
+}
+
+.cm-checkbox:hover {
+    color: var(--primary);
+}
+
+.cm-row-selected .cm-checkbox {
+    color: var(--primary);
+}
+
+/* Customer ID */
+.cm-customer-id {
+    color: var(--primary-light);
+    font-weight: 600;
+    font-size: 0.83rem;
+}
+
+/* Customer Name */
+.cm-customer-name {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.cm-text-muted {
+    color: var(--text-muted);
+    font-size: 0.83rem;
+}
+
+/* Receivable */
+.cm-receivable {
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Status Badge */
+.cm-status-badge {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.cm-status-badge.paid {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.cm-status-badge.unpaid {
+    background: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.cm-status-badge.success {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+/* Actions */
+.cm-actions {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+}
+
+.cm-action-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all var(--transition-fast);
+}
+
+.cm-action-btn.edit {
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--primary);
+}
+
+.cm-action-btn.edit:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.cm-action-btn.delete {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--danger);
+}
+
+.cm-action-btn.delete:hover {
+    background: var(--danger);
+    color: white;
+}
+
+/* ─── Pagination ─── */
+.cm-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(148, 163, 184, 0.06);
+}
+
+.cm-page-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 500;
+    font-family: var(--font-family);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.cm-page-btn:hover:not(:disabled):not(.active) {
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--primary);
+}
+
+.cm-page-btn.active {
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+    box-shadow: 0 2px 8px var(--primary-glow);
+}
+
+.cm-page-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.cm-page-arrow {
+    color: var(--text-muted);
+}
+
+/* ─── Empty & Loader ─── */
+.cm-empty {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.cm-empty-icon {
+    font-size: 3rem;
+    color: var(--text-muted);
+    opacity: 0.4;
+    margin-bottom: 12px;
+}
+
+.cm-empty h3 {
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.cm-empty p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+}
+
+.cm-loader {
+    display: flex;
+    justify-content: center;
+    padding: 60px;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 900px) {
+    .cm-card {
+        padding: 16px;
+    }
+
+    .cm-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .cm-search-box {
+        width: 100%;
+    }
+
+    .cm-toolbar-actions {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .cm-table th:nth-child(4),
+    .cm-table td:nth-child(4) {
+        display: none;
+    }
+}

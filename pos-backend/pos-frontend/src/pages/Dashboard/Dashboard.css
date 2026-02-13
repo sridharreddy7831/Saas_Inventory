@@ -1,0 +1,381 @@
+/* ═══════════════════════════════════════════
+   DASHBOARD V2 — Interactive Analytics
+   ═══════════════════════════════════════════ */
+
+.dashboard-v2 {
+    animation: fadeIn 0.3s ease;
+}
+
+.dash-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-lg);
+}
+
+.dash-header h1 {
+    margin-bottom: 2px;
+}
+
+/* ─── TOP STAT CARDS ─── */
+.top-stats {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+
+.top-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 18px;
+    border-radius: var(--radius-lg);
+    cursor: default;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.top-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.top-stat-card.blue {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+}
+
+.top-stat-card.green {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.top-stat-card.orange {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+}
+
+.top-stat-card.red {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+.top-stat-card.purple {
+    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+}
+
+.top-stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    color: white;
+    flex-shrink: 0;
+}
+
+.top-stat-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.top-stat-value {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: white;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+}
+
+.top-stat-label {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+/* ─── PERFORMANCE ROW ─── */
+.perf-row {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-lg);
+}
+
+.perf-chart-card {
+    min-height: 370px;
+}
+
+.perf-legends {
+    display: flex;
+    gap: var(--space-lg);
+    padding: 0 var(--space-lg) var(--space-sm);
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+.perf-legends span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ─── TAB PILLS ─── */
+.tab-pills {
+    display: flex;
+    gap: 4px;
+    background: var(--bg-base);
+    border-radius: 8px;
+    padding: 3px;
+}
+
+.tab-pills button {
+    padding: 5px 14px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 500;
+    font-family: var(--font-family);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.tab-pills button:hover {
+    color: var(--text-primary);
+}
+
+.tab-pills button.active {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 2px 8px var(--primary-glow);
+}
+
+/* ─── REAL TIME TODAY ─── */
+.realtime-card {
+    background: linear-gradient(180deg, #1a1a2e 0%, #0f172a 100%);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+}
+
+.realtime-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-lg);
+}
+
+.realtime-header h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.live-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+    }
+
+    50% {
+        opacity: 0.5;
+        box-shadow: 0 0 16px rgba(16, 185, 129, 0.9);
+    }
+}
+
+.realtime-stats {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.rt-stat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(148, 163, 184, 0.06);
+}
+
+.rt-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: white;
+    flex-shrink: 0;
+}
+
+.rt-icon.blue {
+    background: rgba(59, 130, 246, 0.2);
+    color: #3b82f6;
+}
+
+.rt-icon.green {
+    background: rgba(16, 185, 129, 0.2);
+    color: #10b981;
+}
+
+.rt-icon.orange {
+    background: rgba(245, 158, 11, 0.2);
+    color: #f59e0b;
+}
+
+.rt-value {
+    display: block;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.rt-label {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    margin-top: 1px;
+}
+
+.rt-low-stock {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--border);
+}
+
+.rt-low-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.rt-low-value {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #ef4444;
+}
+
+/* ─── ONLINE SALES & RETURNS ─── */
+.online-sales-card {
+    margin-bottom: var(--space-lg);
+}
+
+.online-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 2fr;
+    gap: var(--space-lg);
+    align-items: center;
+}
+
+.online-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.online-label {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+.online-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.online-change {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.online-change.positive {
+    color: #10b981;
+}
+
+.online-change.negative {
+    color: #ef4444;
+}
+
+/* ─── CUSTOMER & VENDOR ANALYTICS ─── */
+.analytics-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-lg);
+}
+
+.analytics-card {
+    min-height: 340px;
+}
+
+.chart-container {
+    padding: 0 var(--space-sm);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1200px) {
+    .top-stats {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .perf-row {
+        grid-template-columns: 1fr;
+    }
+
+    .online-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .online-chart {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 900px) {
+    .top-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .analytics-row {
+        grid-template-columns: 1fr;
+    }
+
+    .online-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .top-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .online-grid {
+        grid-template-columns: 1fr;
+    }
+}
